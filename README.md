@@ -1,4 +1,4 @@
-# AI-Tool-Calling — My First Tool-Using AI
+# AI-Tool-Calling — A Tool-Using AI
 
 A beginner project for the NexLevr Agentic AI Developer track (Quest 1).
 It demonstrates **AI function calling**: a Gemini model decides on its own
@@ -39,7 +39,7 @@ then uses the returned value to answer.
     ``` bash
     python main.py
 
-# The tool-use loop, step by step
+## The tool-use loop, step by step
 This is the core concept of the project. The model runs in a loop:
 
 1. The user asks a question — e.g. "What is the price of a laptop?"
@@ -67,7 +67,7 @@ replies naturally, e.g. "The laptop costs ₹55,000."
 If the model decides no tool is needed, it simply answers directly — the
 else branch in ask_ai() handles that case.
 
-# Example output
+## Example output
 
     👤 User: What is the price of a laptop?
     🤖 AI decided to call: get_product_price({'product_name': 'laptop'})
@@ -79,7 +79,7 @@ else branch in ask_ai() handles that case.
     🔧 Tool returned: Sorry, I don't have a price for 'car'.
     🤖 AI final answer: I'm sorry, but I couldn't find a price for a car in our store.
 
-# Notes / lessons learned
+## Notes / lessons learned
 1. gemini-2.0-flash is retired and returns 404; this project uses
 gemini-3.5-flash-lite, which is stable on the free tier.
 
@@ -90,6 +90,6 @@ automatically.
 
 3. The API key lives in .env and is excluded from Git via .gitignore.
 
-# Author
+## Author
 Adeeba Tasneem — NexLevr Agentic AI Developer, Beginner track, Quest 1.
 
