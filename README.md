@@ -14,7 +14,6 @@ then uses the returned value to answer.
 
 ## Project structure
 
-    ```text
     AI-Tool-Calling/
     ├── main.py            # the script (tool definition + tool-use loop)
     ├── products.json      # local "database" of product prices
@@ -34,9 +33,11 @@ then uses the returned value to answer.
     ```text
     GEMINI_API_KEY=your_api_key_here
 
-3. Run:
+## Quest 1: Your first tool-using AI
+A beginner project demonstrating AI function calling. A Gemini model decides on its own to call a local Python function to look up a product's price, receives the result, and answers the user.
 
-    ``` bash
+How to run:
+
     python main.py
 
 ## The tool-use loop, step by step
@@ -89,6 +90,29 @@ reconstructed by hand. Passing response.candidates[0].content does this
 automatically.
 
 3. The API key lives in .env and is excluded from Git via .gitignore.
+
+## Quest 2: Daily Tech Trends Digest Agent
+A multi-step agent that fetches today's top news from 5 different Tech RSS feeds, uses the Gemini API to analyze them, and generates a daily 5-bullet digest with source links and creative social media post ideas.
+
+## How to run
+    
+    python digest_agent.py
+
+## Agent Architecture
+
+Fetch: Uses the feedparser library to read 5 Tech RSS feeds (TechCrunch, The Verge, Ars Technica, Wired, and Hacker News) and collects the top 3 articles from each.
+
+Synthesize: Packages the article titles, summaries, and links into a prompt and sends it to the Gemini model (gemini-3.5-flash-lite).
+
+Output: The AI generates a beautifully formatted Markdown digest and saves it to daily_digest.md.
+
+## Sample Output
+You can view the full generated output in daily_digest.md, but here is a snippet:
+  
+      **The New York Times Acquires Letterboxd for $330M**  
+      The New York Times is purchasing the popular film-tracking social platform Letterboxd for $330 million...
+      [Read more](https://techcrunch.com/...)
+      *Social Media Post Idea:* A poll asking followers: "What’s the first movie you're logging on Letterboxd under the new NYT era? 🍿 Drop your five-star masterpieces below!"
 
 ## Author
 Adeeba Tasneem — NexLevr Agentic AI Developer, Beginner track, Quest 1.
