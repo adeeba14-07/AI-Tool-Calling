@@ -18,6 +18,9 @@ then uses the returned value to answer.
     ├── main.py            # the script (tool definition + tool-use loop)
     ├── products.json      # local "database" of product prices
     ├── requirements.txt   # dependencies
+    ├── digest_agent.py    # Quest 2: Multi-step RSS digest agent
+    ├── daily_digest.md    # Quest 2: The generated Markdown output from the agent
+    ├── design_doc.md      # Quest 3: Design doc comparing workflows vs. agents
     ├── .env               # holds the Gemini API key (NOT committed to GitHub)
     ├── .gitignore         # prevents .env from being uploaded
     └── README.md          # this file
@@ -32,6 +35,8 @@ then uses the returned value to answer.
 
     ```text
     GEMINI_API_KEY=your_api_key_here
+
+
 
 ## Quest 1: Your first tool-using AI
 A beginner project demonstrating AI function calling. A Gemini model decides on its own to call a local Python function to look up a product's price, receives the result, and answers the user.
@@ -91,6 +96,8 @@ automatically.
 
 3. The API key lives in .env and is excluded from Git via .gitignore.
 
+
+
 ## Quest 2: Daily Tech Trends Digest Agent
 A multi-step agent that fetches today's top news from 5 different Tech RSS feeds, uses the Gemini API to analyze them, and generates a daily 5-bullet digest with source links and creative social media post ideas.
 
@@ -115,6 +122,7 @@ You can view the full generated output in daily_digest.md, but here is a snippet
       *Social Media Post Idea:* A poll asking followers: "What’s the first movie you're logging on Letterboxd under the new NYT era? 🍿 Drop your five-star masterpieces below!"
 
 ---
+
 
 ## Quest 3: Fixed Workflows vs. AI Agents
 
