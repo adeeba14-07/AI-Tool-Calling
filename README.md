@@ -114,6 +114,17 @@ You can view the full generated output in daily_digest.md, but here is a snippet
       [Read more](https://techcrunch.com/...)
       *Social Media Post Idea:* A poll asking followers: "What’s the first movie you're logging on Letterboxd under the new NYT era? 🍿 Drop your five-star masterpieces below!"
 
+---
+
+## Quest 3: Fixed Workflows vs. AI Agents
+
+A short design document comparing step-by-step automations with free-running AI agents. 
+
+You can read the full document here: [design_doc.md](./design_doc.md)
+
+**Summary:** The document analyzes three business scenarios (Expense Reimbursement, E-commerce Returns, and Competitor Market Research) and concludes that fixed workflows should be used for structured, rule-based tasks, while AI agents should be reserved for unstructured data and open-ended reasoning tasks.
+
+
 ## Author
 Adeeba Tasneem — NexLevr Agentic AI Developer, Beginner track, Quest 1.
 
