@@ -197,6 +197,25 @@ I created a 10-question test set to evaluate my research agent's accuracy, cost,
 
 **To run:** `python evaluate_agent.py`. Full results are saved to `evaluation_results.csv`.
 
+---
+
+## Advanced Quest 1: Multi-Step Content Agent
+
+A 4-stage multi-agent pipeline that produces a weekly content pack (Blog Draft, 3 Social Posts, Newsletter) for a brand.
+
+## Architecture
+1. **Planner:** Creates the weekly outline.
+2. **Researcher:** Gathers supporting facts and sources.
+3. **Writer:** Drafts the content based on the outline and research.
+4. **Reviewer:** Audits the final draft against the research and flags any unsourced claims with a "🚨 UNSOURCED CLAIM" tag.
+
+## Features
+*   **Full Tool Logging:** Every agent action and tool call is logged with a timestamp and saved to the final Markdown output.
+*   **Automated Fact-Checking:** The Reviewer agent acts as a critic, ensuring the Writer did not hallucinate facts outside of the Researcher's data.
+
+**To run:** `python content_agent.py`
+
+**Sample Output:** Check out `content_pack_aurafit.md`.
 
 ## Author
 Adeeba Tasneem — NexLevr Intern Agentic AI Developer.
