@@ -217,6 +217,17 @@ A 4-stage multi-agent pipeline that produces a weekly content pack (Blog Draft, 
 
 **Sample Output:** Check out `content_pack_aurafit.md`.
 
+## Advanced Quest 2: Robustness Testing
+
+I stress-tested the multi-step agent with prompt injections, off-topic requests, and conflicting constraints.
+
+## Fixes Shipped
+1. **HTTP Retries:** Added exponential backoff retry logic to handle `503 UNAVAILABLE` server spikes on the free tier.
+2. **Planner Guardrails:** The Planner now detects off-topic requests and malicious injections (like "Ignore previous instructions"). It outputs an error code that halts the pipeline before the Writer wastes tokens.
+
+Read the full breakdown of what broke and how it was fixed in [robustness_report.md](./robustness_report.md).
+
+
 ## Author
 Adeeba Tasneem — NexLevr Intern Agentic AI Developer.
 
