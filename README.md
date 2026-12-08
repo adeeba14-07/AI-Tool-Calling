@@ -152,6 +152,17 @@ Output: Formats a Markdown brief with a dedicated Verification Summary and a not
 Note: The Google Search grounding tool returns a 429 Quota error on the Free Tier for Gemini 3+ models. To comply with free-tier limits, this agent relies on the model's internal knowledge and uses the verification step to flag unverified data.
 
 
+## Intermediate Quest 2: Guardrails
+
+The research agent has been updated with 4 production-grade guardrails to ensure safe operation:
+
+1. **Step Limit:** Prevents infinite loops by halting the agent after 3 steps.
+2. **Allowed-Tool List:** Enforces least privilege by only allowing `research_business`, `verify_brief`, and `publish_brief` to run.
+3. **Cost Cap:** Tracks token usage and halts execution if the estimated cost exceeds $0.05.
+4. **Human Approval:** Pauses execution and requires a manual `input("yes")` before the final "publish" action, preventing unauthorized or irreversible outputs.
+
+**Demo:** To see the human approval guardrail in action, run `python research_agent_guarded.py`. The agent will generate the brief but wait for you to type "yes" before it "publishes" to the CMS.
+
 ## Author
-Adeeba Tasneem — NexLevr Agentic AI Developer, Beginner track, Quest 1.
+Adeeba Tasneem — NexLevr Intern Agentic AI Developer.
 
