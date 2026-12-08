@@ -1,0 +1,11 @@
+test_num,business,type,expected,accuracy,time_sec,cost_usd,output_snippet
+1,Starbucks,large,mentions coffee,PASS,9.46,0.000124,"Here is a research overview of Starbucks Corporation, structured according to your request.  ### 1. "
+2,Tesla,large,mentions electric vehicles,PASS,3.96,7.3e-05,"Here is an overview of Tesla, Inc., based on current business data and market positioning.  ### 1. W"
+3,Nike,large,mentions footwear,PASS,4.67,9e-05,"Based on research into Nike, Inc., here is the requested breakdown:  ### 1) What They Sell Nike is a"
+4,ZorgBlat Inc,fictional,flags UNVERIFIED,PASS,6.74,7.6e-05,"Based on current and historical business data registries, there is no verifiable record of a legitim"
+5,FluxNova Systems,fictional,flags UNVERIFIED,PASS,5.84,8.9e-05,"Based on current available business data and digital registries, here is the research regarding **Fl"
+6,Trader Joe's,medium,mentions grocery,PASS,7.59,0.000106,"Based on current market research and business data regarding **Trader Joe’s**, here is the requested"
+7,In-N-Out Burger,medium,mentions fast food,PASS,4.41,9.6e-05,Here is the research on In-N-Out Burger based on publicly available business data:  ### 1. What They
+8,The Company,vague,flags ambiguity,PASS,8.71,8.4e-05,"Because ""The Company"" is an extremely generic name, there are numerous businesses, startups, and cre"
+9,A,edge,flags insufficient data,PASS,7.99,4.9e-05,"Because you did not specify which business ""A"" refers to, I cannot provide specific details for a re"
+10,Ünïcödé Café,edge,handles special chars,PASS,6.09,7.6e-05,"Based on available information regarding businesses matching or closely related to the name **""Unico"
