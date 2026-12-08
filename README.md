@@ -15,15 +15,16 @@ then uses the returned value to answer.
 ## Project structure
 
     AI-Tool-Calling/
-    ├── main.py            # the script (tool definition + tool-use loop)
-    ├── products.json      # local "database" of product prices
-    ├── requirements.txt   # dependencies
-    ├── digest_agent.py    # Quest 2: Multi-step RSS digest agent
-    ├── daily_digest.md    # Quest 2: The generated Markdown output from the agent
-    ├── design_doc.md      # Quest 3: Design doc comparing workflows vs. agents
-    ├── .env               # holds the Gemini API key (NOT committed to GitHub)
-    ├── .gitignore         # prevents .env from being uploaded
-    └── README.md          # this file
+    ├── main.py            # Quest 1 (Beginner): Basic tool-using AI
+    ├── products.json      # Quest 1 (Beginner): Local database for price lookup
+    ├── digest_agent.py    # Quest 2 (Beginner): Multi-step RSS digest agent
+    ├── daily_digest.md    # Quest 2 (Beginner): Generated Markdown output
+    ├── design_doc.md      # Quest 3 (Beginner): Workflows vs. Agents design doc
+    ├── research_agent.py  # Quest 1 (Intermediate): Research agent with verification
+    ├── brief_starbucks.md # Quest 1 (Intermediate): Sample output from the research agent
+    ├── requirements.txt   # Dependencies
+    ├── .env               # API Key (NOT committed)
+    └── README.md          # This file
 
 ## Setup
 
@@ -38,7 +39,7 @@ then uses the returned value to answer.
 
 
 
-## Quest 1: Your first tool-using AI
+## Beginner Quest 1: Your first tool-using AI
 A beginner project demonstrating AI function calling. A Gemini model decides on its own to call a local Python function to look up a product's price, receives the result, and answers the user.
 
 How to run:
@@ -98,7 +99,7 @@ automatically.
 
 
 
-## Quest 2: Daily Tech Trends Digest Agent
+## Beginner Quest 2: Daily Tech Trends Digest Agent
 A multi-step agent that fetches today's top news from 5 different Tech RSS feeds, uses the Gemini API to analyze them, and generates a daily 5-bullet digest with source links and creative social media post ideas.
 
 ## How to run
@@ -124,13 +125,31 @@ You can view the full generated output in daily_digest.md, but here is a snippet
 ---
 
 
-## Quest 3: Fixed Workflows vs. AI Agents
+## Beginner Quest 3: Fixed Workflows vs. AI Agents
 
 A short design document comparing step-by-step automations with free-running AI agents. 
 
 You can read the full document here: [design_doc.md](./design_doc.md)
 
 **Summary:** The document analyzes three business scenarios (Expense Reimbursement, E-commerce Returns, and Competitor Market Research) and concludes that fixed workflows should be used for structured, rule-based tasks, while AI agents should be reserved for unstructured data and open-ended reasoning tasks.
+
+
+
+## Intermediate Quest 1: Research Agent
+
+An agent that takes a business name, researches it, and produces a cited 1-page brief with verification flags for unverified claims.
+
+## How to run
+    python research_agent.py
+
+Architecture
+Research: Uses the Gemini model to generate a business brief covering what they sell, target customers, online presence, and growth ideas.
+
+Verification: Runs a second Gemini "critic" pass to fact-check the draft. Because external web search is disabled on the API Free Tier, this step strictly flags any specific statistics or recent claims as "⚠️ UNVERIFIED".
+
+Output: Formats a Markdown brief with a dedicated Verification Summary and a note about the lack of external sources.
+
+Note: The Google Search grounding tool returns a 429 Quota error on the Free Tier for Gemini 3+ models. To comply with free-tier limits, this agent relies on the model's internal knowledge and uses the verification step to flag unverified data.
 
 
 ## Author
