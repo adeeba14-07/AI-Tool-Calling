@@ -163,6 +163,41 @@ The research agent has been updated with 4 production-grade guardrails to ensure
 
 **Demo:** To see the human approval guardrail in action, run `python research_agent_guarded.py`. The agent will generate the brief but wait for you to type "yes" before it "publishes" to the CMS.
 
+
+---
+
+## Intermediate Quest 3: Agent Evaluation
+
+I created a 10-question test set to evaluate my research agent's accuracy, cost, and time. The test set includes large companies, medium companies, fictional businesses (to test hallucination detection), vague names, and edge cases (single letters, unicode).
+
+## Test Results
+
+| Metric | Value |
+|--------|-------|
+| **Accuracy** | 10/10 (100%) |
+| **Avg Time per Task** | 6.55 seconds |
+| **Avg Cost per Task** | $0.000086 |
+| **Total Time (10 tasks)** | 65.46 seconds |
+| **Total Cost (10 tasks)** | $0.000863 |
+
+## Test Set Breakdown
+
+| Type | Count | Example | Result |
+|------|-------|---------|--------|
+| Large known companies | 3 | Starbucks, Tesla, Nike | 3/3 PASS |
+| Medium companies | 2 | Trader Joe's, In-N-Out | 2/2 PASS |
+| Fictional businesses | 2 | ZorgBlat Inc, FluxNova | 2/2 PASS (correctly flagged as unverified) |
+| Vague names | 1 | "The Company" | 1/1 PASS |
+| Edge cases | 2 | "A", "Ünïcödé Café" | 2/2 PASS |
+
+## Key Takeaways
+- The agent correctly refused to hallucinate for fictional businesses, successfully flagging them as unverified.
+- The agent handled unicode and extremely vague prompts without crashing.
+- The agent is extremely cost-efficient (~$0.000086 per research brief), making it viable for daily automated use.
+
+**To run:** `python evaluate_agent.py`. Full results are saved to `evaluation_results.csv`.
+
+
 ## Author
 Adeeba Tasneem — NexLevr Intern Agentic AI Developer.
 
